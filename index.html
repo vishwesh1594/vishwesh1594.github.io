@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vishwesh Sriram — Data & AI Product Leader</title>
+<meta name="description" content="Vishwesh Sriram is a product leader in Data & AI at IBM, building the streaming and data integration platforms that make enterprise AI possible." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08080d;
+    --bg-soft: #0d0d15;
+    --card: #10101a;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #eef0f6;
+    --text-dim: #a3a8b8;
+    --text-faint: #6b7080;
+    --accent-1: #6366f1;
+    --accent-2: #22d3ee;
+    --accent-grad: linear-gradient(100deg, #818cf8 0%, #22d3ee 100%);
+    --radius: 18px;
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(99, 102, 241, 0.4); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(8, 8, 13, 0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--font-display); font-weight: 700; font-size: 18px;
+    letter-spacing: 0.02em; color: var(--text); text-decoration: none;
+  }
+  .logo span { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 14.5px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border-strong);
+    color: var(--text) !important; transition: border-color 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { border-color: var(--accent-1); background: rgba(99, 102, 241, 0.12); }
+  .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; line-height: 1; }
+
+  /* ---------- Hero ---------- */
+  header {
+    position: relative; min-height: 92vh;
+    display: flex; align-items: center;
+    padding: 140px 0 90px;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; pointer-events: none;
+  }
+  .orb-1 { width: 480px; height: 480px; background: #4338ca; top: -120px; right: -100px; }
+  .orb-2 { width: 380px; height: 380px; background: #0e7490; bottom: -80px; left: -120px; opacity: 0.25; }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 75%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 28px;
+    padding: 8px 16px; border: 1px solid var(--border); border-radius: 99px;
+    background: rgba(255,255,255,0.03);
+  }
+  .eyebrow::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-grad); box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 7.2vw, 84px);
+    font-weight: 700; line-height: 1.04; letter-spacing: -0.025em;
+    max-width: 15ch;
+  }
+  h1 .grad { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub {
+    margin-top: 30px; max-width: 58ch; font-size: 19px; color: var(--text-dim); font-weight: 450;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+  .hero-ctas { margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font-display); font-weight: 600; font-size: 15.5px;
+    padding: 14px 30px; border-radius: 99px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent-grad); color: #06060a;
+    box-shadow: 0 8px 30px rgba(80, 120, 240, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 38px rgba(80, 120, 240, 0.5); }
+  .btn-ghost { border: 1px solid var(--border-strong); color: var(--text); background: rgba(255,255,255,0.02); }
+  .btn-ghost:hover { border-color: var(--accent-1); background: rgba(99, 102, 241, 0.1); transform: translateY(-2px); }
+  .hero-meta {
+    margin-top: 60px; display: flex; gap: 36px; flex-wrap: wrap;
+    color: var(--text-faint); font-size: 14px;
+  }
+  .hero-meta div strong { display: block; color: var(--text); font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 110px 0; position: relative; }
+  .section-tag {
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px;
+    background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 {
+    font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 46px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; max-width: 22ch;
+  }
+  .section-intro { margin-top: 20px; color: var(--text-dim); max-width: 62ch; font-size: 17.5px; }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; margin-top: 54px; align-items: start; }
+  .about-copy p { color: var(--text-dim); margin-bottom: 20px; font-size: 17.5px; }
+  .about-copy p strong { color: var(--text); font-weight: 600; }
+  .seats { display: grid; gap: 14px; }
+  .seat {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; transition: border-color 0.25s, transform 0.25s;
+  }
+  .seat:hover { border-color: var(--border-strong); transform: translateX(4px); }
+  .seat-icon {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 18px;
+    background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.25);
+  }
+  .seat h4 { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; margin-bottom: 2px; }
+  .seat p { font-size: 14px; color: var(--text-faint); line-height: 1.5; }
+
+  /* ---------- Philosophy ---------- */
+  #philosophy { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .phil-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 54px; }
+  .phil-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 34px 32px; position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .phil-card:hover { border-color: rgba(99, 102, 241, 0.45); transform: translateY(-4px); }
+  .phil-num {
+    font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--text-faint); margin-bottom: 18px;
+  }
+  .phil-card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .phil-card p { color: var(--text-dim); font-size: 15.5px; }
+  .phil-card::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent-grad); opacity: 0; transition: opacity 0.25s;
+  }
+  .phil-card:hover::after { opacity: 1; }
+
+  /* ---------- Experience ---------- */
+  .timeline { margin-top: 60px; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(180deg, var(--accent-1), rgba(34, 211, 238, 0.15));
+  }
+  .t-item { position: relative; padding: 0 0 52px 46px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent-1);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+  }
+  .t-when { font-size: 13.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 8px; }
+  .t-item h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .t-item .role { color: var(--text-dim); font-size: 15.5px; font-weight: 500; margin-top: 2px; }
+  .t-item .role em { font-style: normal; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+  .t-body { margin-top: 14px; color: var(--text-dim); font-size: 15.5px; max-width: 68ch; }
+  .t-chips { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 12.5px; font-weight: 500; color: var(--text-dim);
+    padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+  }
+  .t-earlier {
+    margin-top: 56px; padding: 24px 28px; background: var(--card);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    color: var(--text-dim); font-size: 15px;
+  }
+  .t-earlier strong { color: var(--text); }
+
+  /* ---------- Writing ---------- */
+  #writing { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .writing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 54px; }
+  .essay {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 30px 28px; display: flex; flex-direction: column; gap: 14px;
+    transition: border-color 0.25s, transform 0.25s; position: relative;
+  }
+  .essay:hover { border-color: rgba(34, 211, 238, 0.4); transform: translateY(-4px); }
+  .essay-tag {
+    align-self: flex-start; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 99px;
+    color: #67e8f9; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.25);
+  }
+  .essay h3 { font-family: var(--font-display); font-size: 19.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .essay p { color: var(--text-dim); font-size: 14.5px; flex-grow: 1; }
+  .essay .read { font-size: 14px; font-weight: 600; color: var(--text-faint); font-family: var(--font-display); }
+
+  /* ---------- Contact ---------- */
+  .contact-card {
+    margin-top: 54px; text-align: center; padding: 80px 32px;
+    background:
+      radial-gradient(ellipse 60% 90% at 50% -20%, rgba(99, 102, 241, 0.22), transparent 70%),
+      var(--card);
+    border: 1px solid var(--border-strong); border-radius: 28px; position: relative; overflow: hidden;
+  }
+  .contact-card h2 { margin: 0 auto; }
+  .contact-card p { margin: 22px auto 0; max-width: 52ch; color: var(--text-dim); }
+  .contact-ctas { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-links { margin-top: 34px; color: var(--text-faint); font-size: 14.5px; }
+  .contact-links a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--border-strong); transition: color 0.2s; }
+  .contact-links a:hover { color: var(--text); }
+
+  footer {
+    padding: 44px 0 56px; color: var(--text-faint); font-size: 14px;
+    display: flex; justify-content: center;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 44px; }
+    .writing-grid { grid-template-columns: 1fr; }
+    .phil-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; padding: 12px 24px 20px;
+      background: rgba(8, 8, 13, 0.97); border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; align-items: flex-start; }
+    .nav-links a { padding: 12px 0; font-size: 16px; width: 100%; }
+    .nav-cta { border: none; padding: 12px 0; }
+    .menu-btn { display: block; }
+    section { padding: 80px 0; }
+    header { min-height: auto; padding: 130px 0 70px; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">Vishwesh<span>&nbsp;Sriram</span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <a class="nav-cta" href="mailto:vishweshsriram123@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">Product Leadership · Data &amp; AI</div>
+    <h1>I build the data platforms that make <span class="grad">enterprise AI</span> possible.</h1>
+    <p class="hero-sub"><strong>Vishwesh (Vish) Sriram</strong> — Product leader at IBM, where I lead the team behind streaming and data integration for <strong>watsonx.data</strong>. Ex-Confluent, StreamSets, BCG, and Deloitte. I believe AI strategies are won or lost in the data layer — and I build products that prove it.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="mailto:vishweshsriram123@gmail.com">Get in touch →</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/vishwesh-sriram/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>9+ years</strong>across data &amp; AI products</div>
+      <div><strong>7 PMs</strong>led across a global team</div>
+      <div><strong>4 vantage points</strong>engineering · strategy · GTM · product</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-tag">About</div>
+      <h2>I've sat in every seat at the product table.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>Most product leaders grow up on one side of the building. I deliberately worked my way around it — writing streaming software as an engineer at <strong>Akamai</strong>, shaping technology strategy at <strong>Deloitte</strong> and <strong>BCG</strong>, taking data products to market alongside AWS and Google Cloud at <strong>Confluent</strong>, and building product at <strong>StreamSets</strong> through its integration into <strong>IBM</strong>.</p>
+        <p>Today I'm a <strong>product management leader for IBM Data &amp; AI</strong>, where my team and I built and launched the streaming capability of watsonx.data Integration — and where I own the strategy for how data moves across the ecosystems that matter: Kafka, Flink, Snowflake, Databricks, and the systems of record enterprises actually run on.</p>
+        <p>That path shaped my conviction: the best products come from leaders who can hold the customer's problem, the architecture, the business case, and the go-to-market in their head <strong>at the same time</strong>.</p>
+      </div>
+      <div class="seats reveal">
+        <div class="seat">
+          <div class="seat-icon">⚙️</div>
+          <div><h4>The Engineer</h4><p>Shipped and tested live-streaming software at Akamai — I speak fluent architecture with my teams.</p></div>
+        </div>
+        <div class="seat">
+          <div class="seat-icon">📊</div>
+          <div><h4>The Strategist</h4><p>Built SaaS health frameworks at BCG and a $600M transformation model at Deloitte.</p></div>
+        </div>
+        <div class="seat">
+          <div class="seat-icon">📣</div>
+          <div><h4>The Go-to-Market Operator</h4><p>Drove ~$60M partner revenue motions with AWS and Google Cloud at Confluent.</p></div>
+        </div>
+        <div class="seat">
+          <div class="seat-icon">🧭</div>
+          <div><h4>The Product Leader</h4><p>Leading 7 PMs at IBM to define how enterprises move data in the AI era.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-tag">Product Philosophy</div>
+      <h2>How I think about building products.</h2>
+      <p class="section-intro">Four principles I keep coming back to — earned across four companies, two continents, and one very opinionated data ecosystem.</p>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-card reveal">
+        <div class="phil-num">01</div>
+        <h3>Look upstream.</h3>
+        <p>When execution stalls, the roadmap is rarely the problem — the strategy is. Most "delivery issues" I've untangled were really unmade decisions in disguise. Great product leaders fix the decision, not the sprint.</p>
+      </div>
+      <div class="phil-card reveal">
+        <div class="phil-num">02</div>
+        <h3>Data gravity is destiny.</h3>
+        <p>Products win when they meet data where it lives. That's why I bet on connectors, ecosystems, and interoperability — Snowflake, Databricks, Kafka — rather than asking customers to move their world to ours.</p>
+      </div>
+      <div class="phil-card reveal">
+        <div class="phil-num">03</div>
+        <h3>GTM is part of the product.</h3>
+        <p>A launch isn't done when the feature ships; it's done when sales can sell it and customers feel the value. My marketing years made me a better PM than any framework ever did.</p>
+      </div>
+      <div class="phil-card reveal">
+        <div class="phil-num">04</div>
+        <h3>Teams compound.</h3>
+        <p>A product leader's job isn't to have the best ideas — it's to build a team where the best ideas win. Judgment scales through people, not through review meetings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-tag">Experience</div>
+      <h2>The journey so far.</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-when">July 2024 — Present</div>
+        <h3>IBM</h3>
+        <div class="role">Manager, Product Management — <em>Data &amp; AI</em></div>
+        <p class="t-body">Built and launched the streaming data integration capability for watsonx.data Integration, IBM's flagship data integration platform, leading a cross-functional team of 7 product managers. Own the strategic direction for streaming architecture (Kafka, Flink), CDC/replication for SAP, Db2 and Oracle, and the connectors strategy across Snowflake, Databricks, and watsonx.data. Lead high-value customer pursuits across IBM's Data &amp; AI portfolio.</p>
+        <div class="t-chips"><span class="chip">Team of 7 PMs</span><span class="chip">Kafka &amp; Flink</span><span class="chip">Ecosystem strategy</span><span class="chip">watsonx.data</span></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-when">April 2023 — July 2024</div>
+        <h3>StreamSets <span style="color:var(--text-faint); font-weight:400;">(acquired into IBM)</span></h3>
+        <div class="role">Senior Product Manager</div>
+        <p class="t-body">Led the cross-functional GTM strategy for the launch of Transformer for Snowflake, lifting customer acquisition rate by 20%. Built the competitive analysis program that shaped both sales enablement and the product roadmap.</p>
+        <div class="t-chips"><span class="chip">+20% customer acquisition</span><span class="chip">Product launch</span><span class="chip">Competitive strategy</span></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-when">May 2022 — March 2023</div>
+        <h3>Confluent</h3>
+        <div class="role">Senior Product Marketing Manager — <em>Partnerships</em></div>
+        <p class="t-body">Accelerated joint GTM motions with AWS and Google Cloud toward ~$60M revenue targets — joint positioning, industry solutions, and partner sales enablement. Built a propensity dashboard aggregating partner signals that improved target-account reach by ~20%.</p>
+        <div class="t-chips"><span class="chip">~$60M revenue motions</span><span class="chip">AWS &amp; Google Cloud</span><span class="chip">+20% account reach</span></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-when">June 2021 — May 2022</div>
+        <h3>Boston Consulting Group</h3>
+        <div class="role">Senior Knowledge Analyst — <em>Tech, Media &amp; Telecom</em></div>
+        <p class="t-body">Built the analytical framework BCG teams used to measure SaaS business health (CAC, LTV, R&amp;D spend) as a self-service Tableau product, and productized a technology benchmark tool that grew firm-wide adoption by ~20%.</p>
+        <div class="t-chips"><span class="chip">SaaS metrics</span><span class="chip">Benchmarking</span><span class="chip">+20% adoption</span></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-when">July 2019 — June 2021</div>
+        <h3>Deloitte Consulting</h3>
+        <div class="role">Consultant</div>
+        <p class="t-body">Built a 5-year transformation roadmap and value-based pricing strategy targeting $600M in net profit for a client CXO; led an 8-person offshore team through release management, laying groundwork for a $2.7M services extension. Awarded for outstanding client performance.</p>
+        <div class="t-chips"><span class="chip">$600M business case</span><span class="chip">Led team of 8</span><span class="chip">Client award</span></div>
+      </div>
+    </div>
+    <div class="t-earlier reveal">
+      <strong>Earlier:</strong> Technical Program Management Intern at <strong>SAP</strong> (+30% sprint delivery as Agile Champion) · Software Engineer at <strong>Akamai</strong> (live-streaming QA automation, −80% testing hours) · <strong>M.S. Information Systems</strong>, Kelley School of Business, Indiana University · <strong>B.E. Computer Science</strong>, M S Ramaiah Institute of Technology
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-tag">Writing</div>
+      <h2>Notes on product, data &amp; AI.</h2>
+      <p class="section-intro">Essays in progress — perspectives from the front lines of enterprise data and AI product management.</p>
+    </div>
+    <div class="writing-grid">
+      <div class="essay reveal">
+        <span class="essay-tag">Coming soon</span>
+        <h3>Every AI strategy is secretly a data strategy</h3>
+        <p>Models get the headlines, but pipelines decide the winners. Why the unglamorous work of data integration is the highest-leverage bet an enterprise can make.</p>
+        <span class="read">In progress →</span>
+      </div>
+      <div class="essay reveal">
+        <span class="essay-tag">Coming soon</span>
+        <h3>What marketing taught me about product</h3>
+        <p>I spent a year selling with AWS and Google Cloud before building again. It rewired how I write roadmaps, run launches, and define "done."</p>
+        <span class="read">In progress →</span>
+      </div>
+      <div class="essay reveal">
+        <span class="essay-tag">Coming soon</span>
+        <h3>The three jobs of a platform PM</h3>
+        <p>Connectors, ecosystems, and gravity: a working model for product managers building platforms in markets they don't fully control.</p>
+        <span class="read">In progress →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="section-tag">Contact</div>
+      <h2>Let's talk product.</h2>
+      <p>Whether you're hiring, building in data &amp; AI, or want to compare notes on product leadership — my inbox is open, and I respond to every thoughtful message.</p>
+      <div class="contact-ctas">
+        <a class="btn btn-primary" href="mailto:vishweshsriram123@gmail.com">Email me →</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/vishwesh-sriram/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="contact-links">Based in Austin, TX · <a href="mailto:vishweshsriram123@gmail.com">vishweshsriram123@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Vishwesh Sriram · Data &amp; AI Product Leader</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll(".nav-links a").forEach((a) =>
+    a.addEventListener("click", () => document.querySelector(".nav-links").classList.remove("open"))
+  );
+</script>
+</body>
+</html>
